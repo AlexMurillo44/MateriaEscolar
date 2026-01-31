@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desarrollo de Aplicaciones Móviles</title>
+
+  <style>
+
+    body {
+      margin: 0;
+      font-family: Arial;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      background-color: #f8f8f8;
+      color: #111;
+    }
+
+    header {
+      background: #002147;
+      color: #fff;
+      text-align: center;
+      margin-top: 70px;
+      padding: 25px;
+    }
+
+    aside {
+      background-color: whitesmoke;
+      padding: 1em;
+      margin: 0 auto 20px auto;
+      text-align: center;
+      border-left: 10px solid #333;
+      max-width: 900px;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    nav {
+      background: #111;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .menu-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 0;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .menu-container a {
+      color: #fff;
+      text-decoration: none;
+      display: inline-block;
+      padding: 12px 20px;
+      margin: 5px;
+      background: #31383b;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .menu-container a:hover {
+      background: #026e72;
+    }
+
+    #menu-checkbox {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      position: absolute;
+      right: 18px;
+      top: 12px;
+      padding: 6px;
+      border-radius: 6px;
+    }
+
+    .menu-toggle span {
+      background-color: #fff;
+      height: 3px;
+      width: 26px;
+      border-radius: 2px;
+      display: block;
+    }
+
+    main {
+      margin-top: 100px;
+    }
+
+    section {
+      padding: 60px 40px;
+      min-height: 100vh;
+      scroll-margin-top: 130px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #002147;
+    }
+
+    article {
+      background: #fff;
+      margin: 20px auto;
+      padding: 20px;
+      max-width: 900px;
+      border-radius: 10px;
+      color: #111;
+    }
+
+    figure {
+      text-align: center;
+      margin: 20px auto;
+    }
+
+    img {
+      display: block;
+      margin: 20px auto;
+      width: 60%;
+      max-width: 400px;
+      border-radius: 8px;
+    }
+
+    figcaption {
+      font-style: italic;
+      color: #444;
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      margin: 20px auto;
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+    }
+
+    footer {
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    @media (max-width: 480px) {
+      nav {
+        padding: 10px;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .menu-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        margin-top: 50px;
+      }
+
+      .menu-container a {
+        display: none;
+        width: calc(100% - 40px);
+        max-width: 320px;
+        text-align: center;
+        background-color: #111;
+        padding: 10px;
+        margin: 6px 0;
+        font-size: 14px;
+        border: 1px solid #222;
+      }
+
+      #menu-checkbox:checked ~ .menu-container a {
+        display: block;
+      }
+
+      #menu-checkbox:checked ~ .menu-container {
+        padding-bottom: 20px;
+      }
+
+      header {
+        margin-top: 90px;
+        padding: 20px;
+      }
+
+      main {
+        margin-top: 160px;
+      }
+
+      section {
+        scroll-margin-top: 160px;
+      }
+
+      h1 {
+        font-size: 18px;
+      }
+
+      h2 {
+        font-size: 16px;
+      }
+
+      aside {
+        width: 75%;
+        font-size: 12px;
+        padding: 8px;
+        margin-top: 10px;
+      }
+
+      section {
+        padding: 25px 15px;
+      }
+
+      article {
+        font-size: 14px;
+        padding: 12px;
+      }
+
+      img {
+        width: 90%;
+      }
+    }
+
+    @media (min-width: 481px) and (max-width: 768px) {
+      header {
+        margin-top: 90px;
+      }
+
+      main {
+        margin-top: 120px;
+      }
+
+      section {
+        scroll-margin-top: 140px;
+      }
+
+      .menu-container a {
+        font-size: 14px;
+        padding: 10px 16px;
+      }
+    }
+
+    @media (min-width: 769px) and (max-width: 1279px) {
+      main {
+        margin-top: 110px;
+      }
+
+      section {
+        scroll-margin-top: 130px;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      main {
+        margin-top: 120px;
+      }
+
+      section {
+        scroll-margin-top: 130px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Desarrollo de Aplicaciones Móviles</h1>
+    <p><strong>Cuatrimestre:</strong> 4.º</p>
+  </header>
+
+  <aside>
+    <h3>Datos adicionales de la Materia</h3>
+    <p>Profesor: Dr. Ramón Patricio Velazquez Cuadras</p>
+  </aside>
+
+  <nav>
+    <input type="checkbox" id="menu-checkbox">
+    <label for="menu-checkbox" class="menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <div class="menu-container">
+      <a href="#programa">Programa</a>
+      <a href="#proposito">Propósito</a>
+      <a href="#unidades">Unidades</a>
+      <a href="#entorno">Entorno de Desarrollo</a>
+      <a href="#footer">Pie de Página</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <section id="programa">
+      <h2>Programa Educativo</h2>
+      <article>
+        <p><strong>Programa:</strong> Licenciatura en Ingeniería en Tecnologías de la Información e Innovación Digital.</p>
+        <p><strong>Modalidad:</strong> Escolarizada.</p>
+        <p><strong>Tipo de competencia:</strong> Específica.</p>
+        <p><strong>Créditos:</strong> 5.63.</p>
+        <p><strong>Horas por semana:</strong> 6.</p>
+        <p><strong>Horas totales:</strong> 90.</p>
+      </article>
+    </section>
+
+    <section id="proposito">
+      <h2>Propósito de Aprendizaje</h2>
+      <article>
+        <p><strong>Propósito de aprendizaje de la Asignatura:</strong> el estudiante desarrollará aplicaciones móviles mediante lenguajes de programación, entornos de desarrollo, diseño de interfaces de usuario, arquitecturas, patrones de diseño y herramientas de programación móvil para su publicación en plataformas de distribución digital.</p>
+        <p><strong>Competencia que contribuye:</strong> Desarrollar soluciones tecnológicas multiplataforma de software web y móvil utilizando programación orientada a objetos, frameworks, bases de datos, estándares de calidad y diseño, para resolver problemas del sector productivo con responsabilidad, equidad e innovación.</p>
+      </article>
+    </section>
+
+    <section id="unidades">
+      <h2>Unidades de Aprendizaje</h2>
+
+      <article>
+        <h3>Unidad I. Introducción al desarrollo de aplicaciones móviles</h3>
+        <p><strong>Propósito:</strong> Determinar el sistema operativo, lenguaje y entorno de desarrollo para la programación de aplicaciones móviles.</p>
+        <p>Sistemas operativos móviles y sus arquitecturas.</p>
+        <p>Aplicaciones nativas y multiplataforma.</p>
+        <p>Hardware de dispositivos móviles.</p>
+        <p>Lenguajes de programación móvil.</p>
+        <p>Entornos y herramientas de desarrollo nativo.</p>
+      </article>
+
+      <article>
+        <h3>Unidad II. Diseño de aplicaciones móviles</h3>
+        <p><strong>Propósito:</strong> Diseñar aplicaciones móviles para definir interfaces de usuario y la arquitectura de software.</p>
+        <p>Diseño de interfaces de usuario utilizando controles.</p>
+        <p>Arquitecturas y patrones de diseño.</p>
+        <p>Prototipado de interfaces.</p>
+        <p>Guías de estilo y bibliotecas de componentes visuales.</p>
+      </article>
+
+      <article>
+        <h3>Unidad III. Programación de aplicaciones móviles</h3>
+        <p><strong>Propósito:</strong> Desarrollar aplicaciones móviles integrando funcionalidades y soluciones tecnológicas.</p>
+        <p>Control de versiones.</p>
+        <p>Persistencia y acceso a datos.</p>
+        <p>Gestión de sensores.</p>
+        <p>Uso de recursos multimedia.</p>
+        <p>Servicios, notificaciones y cómputo en la nube.</p>
+        <p>Librerías y toolkits.</p>
+        <p>Depuración y seguridad.</p>
+      </article>
+
+      <article>
+        <h3>Unidad IV. Publicación de aplicaciones móviles</h3>
+        <p><strong>Propósito:</strong> Publicar aplicaciones móviles para su distribución en plataformas digitales.</p>
+        <p>Empaquetado y despliegue.</p>
+        <p>Plataformas y canales de distribución.</p>
+        <p>Pruebas de distribución.</p>
+        <p>Requisitos y políticas de publicación.</p>
+      </article>
+    </section>
+
+    <section id="entorno">
+      <h2>Entorno de Desarrollo</h2>
+      <article>
+        <p>El entorno de desarrollo para aplicaciones móviles usado para el desarrollo de las difrentes App's a 
+            lo largo de esta materia es Android Studio, IDE oficial para crear aplicaciones Android. 
+            Se desarrolla con Kotlin, lenguaje recomendado por el profesor.
+        </p>
+
+        <figure>
+          <img src="pictures/logo.png" alt="Logo de Android Studio">
+          <figcaption>Android Studio, entorno oficial para desarrollo de apps nativas en Android.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="pictures/kotlin.jpg" alt="Lenguaje de programación Kotlin">
+          <figcaption>Lenguaje en el cual se codifican los proyectos: Kotlin.</figcaption>
+        </figure>
+
+        <p><strong>Tutorial simple de introducción a la materia</strong></p>
+
+        <div class="video-container">
+          <iframe src="https://www.youtube.com/embed/cPFtkIX8Oxk?si=f5ezix5lFuIbtk4Q" 
+              title="YouTube video player" frameborder="0" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; 
+              gyroscope; picture-in-picture; web-share" allowfullscreen>
+          </iframe>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <footer id="footer">
+    <p><strong>Alumno:</strong> Alejandro Murillo Díaz</p>
+    <p><strong>Matrícula:</strong> 2024030451</p>
+    <p><strong>Materia:</strong> Aplicaciones Web</p>
+    <p><strong>Profesor:</strong> Roberto Antonio Martinez Thompson</p>
+    <p><strong>Universidad Politécnica de Sinaloa</strong></p>
+  </footer>
+
+<!-- En el <header> decidí poner el nombre de la materia y el cuatrimestre, ya que los considero los datos más importantes.
+Después, como <aside> agregué el nombre del profesor de la materia justo después del header, ya que lo considero igualmente muy importante.
+Los <nav> los usé para poner las secciones del menú.
+Los <section> los usé para dividir el código en secciones y les puse el id para poder dirigir el menú a cada sección.
+El <article> lo usé para también hacer una división de la información dentro del <section>.
+El <figure> lo usé para insertar las imágenes, y el <figcaption> lo usé para darles una descripción.
+Por último, el <footer> lo usé para el pie de página, en el cual agregué mi información y la de la materia de Aplicaciones Web, 
+además del nombre del profesor y el nombre de la escuela. -->
+</body>
+</html>
